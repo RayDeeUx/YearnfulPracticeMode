@@ -1,4 +1,6 @@
 # YearnfulPracticeMode Changelog
+## v99999.99999.99999
+- Minor refactors.
 ## v1.0.2-beta.1
 - Added  `Mimic ADOFAI's Checkpoint System`  .
   - This feature is <c-ff0000>unstable</c> as it <c-ff0000>can</c> and <c-ff0000>will unintentionally remove all instances of level music when switching between Normal Mode and Practice Mode</c> until you exit and re-enter the level.
