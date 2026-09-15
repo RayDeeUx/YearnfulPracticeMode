@@ -1,5 +1,5 @@
 {
-	"geode": "5.3.0",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.yearnfulpracticemode",
 	"name": "YearnfulPracticeMode",
-	"version": "v1.0.1",
+	"version": "v1.0.2",
 	"developer": "RayDeeUx",
 	"description": "Enables Practice Mode on player death.",
-	"repository": "https://github.com/RayDeeUx/YearnfulPracticeMode",
+	"repository": "https://codeberg.org/RayDeeUx/YearnfulPracticeMode",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",
