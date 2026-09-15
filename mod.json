@@ -8,7 +8,7 @@
 	},
 	"id": "raydeeux.yearnfulpracticemode",
 	"name": "YearnfulPracticeMode",
-	"version": "v1.0.2",
+	"version": "v1.0.2-beta.1",
 	"developer": "RayDeeUx",
 	"description": "Enables Practice Mode on player death.",
 	"repository": "https://codeberg.org/RayDeeUx/YearnfulPracticeMode",
