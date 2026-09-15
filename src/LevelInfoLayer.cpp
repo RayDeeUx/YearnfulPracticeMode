@@ -13,7 +13,7 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 		const auto leftSideMenu = this->getChildByIDRecursive("left-side-menu");
 		if (!leftSideMenu) return true;
 		const auto buttonSprite = CircleButtonSprite::createWithSpriteFrameName("checkpointLogo.png"_spr);
-		buttonSprite->getTopNode()->setScale(1.0f); // yoinked from hiimjustin000 -- untested
+		buttonSprite->getTopNode()->setScale(.75f); // yoinked from hiimjustin000 -- untested
 		buttonSprite->setID("mod-settings-sprite"_spr);
 		const auto button = CCMenuItemSpriteExtra::create(buttonSprite, this, menu_selector(MyLevelInfoLayer::onYearnfulSettings));
 		button->setID("mod-settings-button"_spr);
