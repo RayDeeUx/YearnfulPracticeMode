@@ -21,7 +21,7 @@ class $modify(MyPlayerObject, PlayerObject) {
 	}
 	void hitGround(GameObject* object, bool unknown) {
 		PlayerObject::hitGround(object, unknown);
-		if (!m_gameLayer || m_gameLayer->m_isEditor || !isEnabled || m_isDead) return MyPlayerObject::resetYearnfulCheckpointTimer();
+		if (!m_gameLayer || m_gameLayer->m_isEditor || !isEnabled || m_isDead || !this->isVanillaPlayer()) return MyPlayerObject::resetYearnfulCheckpointTimer();
 		PlayLayer* playLayer = static_cast<PlayLayer*>(m_gameLayer);
 		if (playLayer->m_isPracticeMode || playLayer->m_isTestMode || !m_fields->canCheckpointNow || this != playLayer->m_player1 || this->isFlyingAndYearning() || m_isSpider) return;
 		CheckpointObject* checkpoint = playLayer->markCheckpoint();
@@ -30,16 +30,16 @@ class $modify(MyPlayerObject, PlayerObject) {
 	}
 	void incrementJumps() {
 		PlayerObject::incrementJumps();
-		if (!m_gameLayer || m_gameLayer->m_isEditor || !isEnabled || m_isDead) return MyPlayerObject::resetYearnfulCheckpointTimer();
+		if (!m_gameLayer || m_gameLayer->m_isEditor || !isEnabled || m_isDead || !this->isVanillaPlayer()) return MyPlayerObject::resetYearnfulCheckpointTimer();
 		PlayLayer* playLayer = static_cast<PlayLayer*>(m_gameLayer);
 		if (playLayer->m_isPracticeMode || playLayer->m_isTestMode || m_fields->canCheckpointNow || this != playLayer->m_player1 || this->isFlyingAndYearning() || m_isSpider) return;
 		m_fields->canCheckpointNow = true;
 	}
 	void playerDestroyed(bool otherPlayer) {
 		PlayerObject::playerDestroyed(otherPlayer);
-		if (!m_gameLayer || m_gameLayer->m_isEditor || !isEnabled) return MyPlayerObject::resetYearnfulCheckpointTimer();
+		if (!m_gameLayer || m_gameLayer->m_isEditor || !isEnabled || !this->isVanillaPlayer()) return MyPlayerObject::resetYearnfulCheckpointTimer();
 		PlayLayer* playLayer = static_cast<PlayLayer*>(m_gameLayer);
-		if (playLayer->m_isPracticeMode || playLayer->m_isTestMode || (this != playLayer->m_player1 && this != playLayer->m_player2)) return;
+		if (playLayer->m_isPracticeMode || playLayer->m_isTestMode) return;
 		if (!autoPracticeMode && playLayer->m_checkpointArray && playLayer->m_checkpointArray->count() > 0) {
 			Manager::get()->isFromPlayerObjectHook = true;
 			playLayer->removeAllCheckpoints();
@@ -49,7 +49,7 @@ class $modify(MyPlayerObject, PlayerObject) {
 	}
 	void update(float dt) {
 		PlayerObject::update(dt);
-		if (!m_gameLayer || m_gameLayer->m_isEditor || !isEnabled || m_isDead) return MyPlayerObject::resetYearnfulCheckpointTimer();
+		if (!m_gameLayer || m_gameLayer->m_isEditor || !isEnabled || m_isDead || !this->isVanillaPlayer()) return MyPlayerObject::resetYearnfulCheckpointTimer();
 		PlayLayer* playLayer = static_cast<PlayLayer*>(m_gameLayer);
 		if (playLayer->m_isPracticeMode || playLayer->m_isTestMode || (this != playLayer->m_player1 && this != playLayer->m_player2) || (!this->isFlyingAndYearning() && !m_isSpider)) return;
 		m_fields->yearningLastCheckpointTime += dt;
