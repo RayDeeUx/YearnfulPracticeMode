@@ -1,4 +1,4 @@
-#include <ninxout.options_api/include/API.hpp>
+#include <ninxout.options_api/API.hpp>
 
 #define ADD_LEVELINFOLAYER_TOGGLE(displayName, settingsID, detailedDesc)\
 	OptionsAPI::addPreLevelSetting<bool>(\
@@ -37,7 +37,7 @@ $on_mod(Loaded) {
 }
 
 #define ECLIPSE_MODULES_HPP
-#include <eclipse.eclipse-menu/include/eclipse.hpp>
+#include <eclipse.eclipse-menu/eclipse.hpp>
 
 using namespace eclipse;
 using namespace geode::prelude;

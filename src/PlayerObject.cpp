@@ -41,7 +41,7 @@ class $modify(MyPlayerObject, PlayerObject) {
 		if (playLayer->m_isPracticeMode || playLayer->m_isTestMode) return;
 		if (!autoPracticeMode && playLayer->m_checkpointArray && playLayer->m_checkpointArray->count() > 0) return playLayer->removeAllCheckpoints();
 		playLayer->togglePracticeMode(true);
-		if (playLayer->m_currentCheckpoint) playLayer->loadFromCheckpoint(playLayer->m_currentCheckpoint);
+		if (playLayer->m_lastSavedCheckpoint) playLayer->loadFromCheckpoint(playLayer->m_lastSavedCheckpoint);
 	}
 	void update(float dt) {
 		PlayerObject::update(dt);
