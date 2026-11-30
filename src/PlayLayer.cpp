@@ -66,8 +66,8 @@ class $modify(MyPlayLayer, PlayLayer) {
 		PlayLayer::levelComplete();
 	}
 	void removeCheckpoint(bool first) {
-		if (m_isPracticeMode && !togglingOffPracticeModeManually && isEnabled && m_currentCheckpoint && m_checkpointArray && m_checkpointArray->count() > 0 && std::ranges::find(Manager::get()->checkpointObjects, Ref(m_currentCheckpoint)) != Manager::get()->checkpointObjects.end()) {
-			Manager::get()->checkpointObjects.erase(std::remove(Manager::get()->checkpointObjects.begin(), Manager::get()->checkpointObjects.end(), Ref(m_currentCheckpoint)), Manager::get()->checkpointObjects.end());
+		if (m_isPracticeMode && !togglingOffPracticeModeManually && isEnabled && m_lastSavedCheckpoint && m_checkpointArray && m_checkpointArray->count() > 0 && std::ranges::find(Manager::get()->checkpointObjects, Ref(m_lastSavedCheckpoint)) != Manager::get()->checkpointObjects.end()) {
+			Manager::get()->checkpointObjects.erase(std::remove(Manager::get()->checkpointObjects.begin(), Manager::get()->checkpointObjects.end(), Ref(m_lastSavedCheckpoint)), Manager::get()->checkpointObjects.end());
 		}
 		PlayLayer::removeCheckpoint(first);
 	}
@@ -107,7 +107,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 			Manager::get()->checkpointObjects.clear();
 		}
 		if (isEnabled && isMimicADOFAIPrcMd && targetCheckpoint && status) { 
-			m_currentCheckpoint = targetCheckpoint;
+			m_lastSavedCheckpoint = targetCheckpoint;
 			PlayLayer::loadFromCheckpoint(targetCheckpoint);
 			PlayLayer::resetLevel();
 		}
